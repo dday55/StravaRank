@@ -358,26 +358,6 @@ def render_schema(data, faq):
         float(item["annual"]) / float(data["rates"][item["currency"]])
         for item in countries
     ]
-    item_list = []
-    for item in countries[:10]:
-        item_list.append(
-            {
-                "@type": "ListItem",
-                "position": int(item["rank"]),
-                "item": {
-                    "@type": "Product",
-                    "name": f'Strava 会员（{item["country"]}区个人年付）',
-                    "brand": {"@type": "Brand", "name": "Strava"},
-                    "offers": {
-                        "@type": "Offer",
-                        "price": f'{float(item["annual"]):.2f}',
-                        "priceCurrency": item["currency"],
-                        "availability": "https://schema.org/InStock",
-                        "url": f"{BASE_URL}#pricing-ranking",
-                    },
-                },
-            }
-        )
 
     schema = {
         "@context": "https://schema.org",
@@ -400,6 +380,7 @@ def render_schema(data, faq):
                 "dateModified": data["updated_at"],
                 "inLanguage": "zh-CN",
                 "image": [OG_IMAGE],
+                "mainEntity": {"@id": f"{BASE_URL}#price-dataset"},
                 "isPartOf": {"@id": f"{BASE_URL}#website"},
                 "primaryImageOfPage": {"@id": f"{BASE_URL}#primaryimage"},
                 "breadcrumb": {"@id": f"{BASE_URL}#breadcrumb"},
@@ -426,14 +407,10 @@ def render_schema(data, faq):
                 "isAccessibleForFree": True,
                 "inLanguage": "zh-CN",
                 "image": OG_IMAGE,
-                "description": f"实时追踪全球 {len(countries)} 个国家与地区 Strava 官方订阅定价、汇率换算与跨区实操索引。",
-                "offers": {
-                    "@type": "AggregateOffer",
-                    "priceCurrency": "USD",
-                    "lowPrice": f"{min(usd_prices):.2f}",
-                    "highPrice": f"{max(usd_prices):.2f}",
-                    "offerCount": len(countries),
-                },
+                "description": (
+                    f"实时追踪全球 {len(countries)} 个国家与地区 Strava 官方订阅定价、汇率换算与跨区实操索引。"
+                    f"当前样本折合约 ${min(usd_prices):.2f}-${max(usd_prices):.2f} 美元/年。"
+                ),
             },
             {
                 "@type": "Organization",
@@ -477,12 +454,27 @@ def render_schema(data, faq):
                 ],
             },
             {
-                "@type": "ItemList",
-                "@id": f"{BASE_URL}#price-list",
-                "name": "Strava 个人年付价格最低的 10 个地区",
-                "numberOfItems": len(item_list),
-                "itemListOrder": "https://schema.org/ItemListOrderAscending",
-                "itemListElement": item_list,
+                "@type": "Dataset",
+                "@id": f"{BASE_URL}#price-dataset",
+                "name": "Strava 会员全球价格与汇率数据集",
+                "description": (
+                    f"覆盖 {len(countries)} 个国家与地区的 Strava 个人年付、月付、家庭组和学生价格，"
+                    "以及每日汇率换算数据。"
+                ),
+                "url": BASE_URL,
+                "dateModified": data["updated_at"],
+                "inLanguage": "zh-CN",
+                "creator": {"@id": f"{BASE_URL}#organization"},
+                "license": "https://github.com/dday55/StravaRank/blob/main/LICENSE",
+                "isAccessibleForFree": True,
+                "keywords": ["Strava 会员价格", "全球订阅价格", "家庭计划", "学生优惠", "汇率"],
+                "variableMeasured": ["个人年付价格", "个人月付价格", "家庭计划价格", "学生价格", "美元汇率"],
+                "distribution": {
+                    "@type": "DataDownload",
+                    "name": "StravaRank JSON 数据集",
+                    "contentUrl": f"{BASE_URL}data/data.json",
+                    "encodingFormat": "application/json",
+                },
             },
         ],
     }
