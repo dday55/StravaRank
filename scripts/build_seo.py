@@ -458,8 +458,9 @@ def render_schema(data, faq):
                 "@id": f"{BASE_URL}#price-dataset",
                 "name": "Strava 会员全球价格与汇率数据集",
                 "description": (
-                    f"覆盖 {len(countries)} 个国家与地区的 Strava 个人年付、月付、家庭组和学生价格，"
-                    "以及每日汇率换算数据。"
+                    f"覆盖全球 {len(countries)} 个国家与地区的 Strava 会员个人年付、个人月付、"
+                    "4 人家庭组、学生优惠价格，以及每日更新的美元汇率、人民币折算价格和跨区订阅门槛数据。"
+                    "数据以结构化 JSON 形式提供，可用于价格比较、趋势分析与公开研究。"
                 ),
                 "url": BASE_URL,
                 "dateModified": data["updated_at"],
