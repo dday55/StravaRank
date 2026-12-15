@@ -18,7 +18,7 @@ INDEX_PATH = os.path.join(ROOT, "index.html")
 SITEMAP_PATH = os.path.join(ROOT, "sitemap.xml")
 
 BASE_URL = "https://dday55.github.io/StravaRank/"
-OG_IMAGE = f"{BASE_URL}assets/og-image.png"
+OG_IMAGE = f"{BASE_URL}assets/og-image.jpg"
 
 
 def replace_block(text, name, content):
@@ -201,7 +201,10 @@ def render_summary(data):
     <a class="text-strava hover:underline" href="#faq">阅读跨区订阅 FAQ</a>
   </p>
   <figure class="mt-5 max-w-4xl overflow-hidden rounded-xl border border-slate-200 bg-white">
-    <img src="./assets/og-image.png" alt="Strava 会员全球 27 个国家与地区个人年付、家庭组和学生优惠价格对比图" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto">
+    <picture>
+      <source type="image/webp" srcset="./assets/og-image-400.webp 400w, ./assets/og-image-800.webp 800w, ./assets/og-image-1200.webp 1200w" sizes="(max-width: 1024px) calc(100vw - 32px), 896px">
+      <img src="./assets/og-image.jpg" alt="Strava 会员全球 27 个国家与地区个人年付、家庭组和学生优惠价格对比图" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto">
+    </picture>
     <figcaption class="px-4 py-2 text-[11px] text-slate-500">StravaRank 全球会员价格对比图 · 数据每日更新</figcaption>
   </figure>
 </section>""".strip()
@@ -370,6 +373,14 @@ def render_schema(data, faq):
                 "alternateName": "Strava 全球会员价格对比",
                 "inLanguage": "zh-CN",
                 "description": "追踪全球 Strava 会员官方定价、汇率换算与跨区订阅门槛。",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": f"{BASE_URL}?q={{search_term_string}}",
+                    },
+                    "query-input": "required name=search_term_string",
+                },
             },
             {
                 "@type": "WebPage",
@@ -380,6 +391,7 @@ def render_schema(data, faq):
                 "dateModified": data["updated_at"],
                 "inLanguage": "zh-CN",
                 "image": [OG_IMAGE],
+                "keywords": ["Strava 会员价格", "全球订阅价格", "家庭计划拼车", "学生优惠", "汇率换算"],
                 "mainEntity": {"@id": f"{BASE_URL}#price-dataset"},
                 "isPartOf": {"@id": f"{BASE_URL}#website"},
                 "primaryImageOfPage": {"@id": f"{BASE_URL}#primaryimage"},
@@ -391,7 +403,7 @@ def render_schema(data, faq):
                 "url": OG_IMAGE,
                 "contentUrl": OG_IMAGE,
                 "thumbnailUrl": OG_IMAGE,
-                "encodingFormat": "image/png",
+                "encodingFormat": "image/jpeg",
                 "width": 1200,
                 "height": 630,
                 "caption": "Strava 会员全球各国价格实时对比看板",
@@ -404,9 +416,11 @@ def render_schema(data, faq):
                 "applicationCategory": ["SportsApplication", "UtilitiesApplication"],
                 "operatingSystem": "Any",
                 "browserRequirements": "需要支持 JavaScript",
+                "softwareVersion": data["updated_at"],
                 "isAccessibleForFree": True,
                 "inLanguage": "zh-CN",
                 "image": OG_IMAGE,
+                "featureList": ["全球会员价格对比", "实时汇率换算", "家庭组拼车计算", "学生优惠查询", "跨区订阅门槛"],
                 "description": (
                     f"实时追踪全球 {len(countries)} 个国家与地区 Strava 官方订阅定价、汇率换算与跨区实操索引。"
                     f"当前样本折合约 ${min(usd_prices):.2f}-${max(usd_prices):.2f} 美元/年。"
@@ -417,7 +431,12 @@ def render_schema(data, faq):
                 "@id": f"{BASE_URL}#organization",
                 "name": "StravaRank",
                 "url": BASE_URL,
-                "logo": f"{BASE_URL}assets/icons/apple-touch-icon.png",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{BASE_URL}assets/icons/apple-touch-icon.png",
+                    "width": 180,
+                    "height": 180,
+                },
                 "sameAs": ["https://github.com/dday55/StravaRank"],
             },
             {
@@ -456,6 +475,7 @@ def render_schema(data, faq):
             {
                 "@type": "Dataset",
                 "@id": f"{BASE_URL}#price-dataset",
+                "identifier": "StravaRank-Global-Pricing-Dataset",
                 "name": "Strava 会员全球价格与汇率数据集",
                 "description": (
                     f"覆盖全球 {len(countries)} 个国家与地区的 Strava 会员个人年付、个人月付、"

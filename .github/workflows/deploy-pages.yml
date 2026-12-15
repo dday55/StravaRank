@@ -29,6 +29,21 @@ jobs:
       - name: Generate Crawlable SEO Snapshot
         run: python scripts/build_seo.py
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install CSS Build Dependencies
+        run: npm ci
+
+      - name: Build Production Tailwind CSS
+        run: npm run build:css
+
+      - name: Remove Build Dependencies
+        run: rm -rf node_modules
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

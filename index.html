@@ -10,16 +10,19 @@
 <meta name="description" content="Strava 会员全球 27 国价格实时对比：土耳其区年付约 ¥104.4，美区 $79.99/年，涵盖月付、家庭组与学生优惠。">
 <!-- SEO_DESCRIPTION_END -->
   <meta name="author" content="StravaRank">
+  <meta name="application-name" content="StravaRank">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="format-detection" content="telephone=no">
   <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
   
   <!-- Canonical & Alternate Links -->
   <link rel="canonical" href="https://dday55.github.io/StravaRank/">
   <link rel="alternate" hreflang="zh-CN" href="https://dday55.github.io/StravaRank/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://dday55.github.io/StravaRank/">
   <link rel="alternate" hreflang="x-default" href="https://dday55.github.io/StravaRank/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml">
+  <link rel="alternate" type="application/json" title="StravaRank JSON Dataset" href="./data/data.json">
+  <link rel="license" href="https://github.com/dday55/StravaRank/blob/main/LICENSE">
 
   <!-- Favicons & Mobile Touch Icons -->
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
@@ -42,19 +45,19 @@
   <meta property="og:title" content="Strava 会员多少钱？2026 全球 27 国价格对比与跨区指南">
   <meta property="og:description" content="实时比较全球 27 个国家与地区 Strava 会员官方价格、汇率换算、家庭组拼车与学生优惠，并查看土耳其、日本、美国等地区的跨区订阅门槛。">
   <meta property="og:url" content="https://dday55.github.io/StravaRank/">
-  <meta property="og:image" content="https://dday55.github.io/StravaRank/assets/og-image.png">
-  <meta property="og:image:secure_url" content="https://dday55.github.io/StravaRank/assets/og-image.png">
+  <meta property="og:image" content="https://dday55.github.io/StravaRank/assets/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://dday55.github.io/StravaRank/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Strava 会员全球各国价格实时对比看板">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="zh_CN">
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Strava 会员多少钱？2026 全球 27 国价格对比">
   <meta name="twitter:description" content="实时比较全球 27 个国家与地区 Strava 会员官方价格、家庭组拼车与学生优惠，查看真实跨区订阅门槛。">
-  <meta name="twitter:image" content="https://dday55.github.io/StravaRank/assets/og-image.png">
+  <meta name="twitter:image" content="https://dday55.github.io/StravaRank/assets/og-image.jpg">
   <meta name="twitter:image:alt" content="Strava 会员全球各国价格实时对比看板">
 
   <!-- Structured Data: JSON-LD -->
@@ -70,7 +73,15 @@
       "name": "StravaRank",
       "alternateName": "Strava 全球会员价格对比",
       "inLanguage": "zh-CN",
-      "description": "追踪全球 Strava 会员官方定价、汇率换算与跨区订阅门槛。"
+      "description": "追踪全球 Strava 会员官方定价、汇率换算与跨区订阅门槛。",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://dday55.github.io/StravaRank/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
     },
     {
       "@type": "WebPage",
@@ -81,7 +92,14 @@
       "dateModified": "2026-12-14",
       "inLanguage": "zh-CN",
       "image": [
-        "https://dday55.github.io/StravaRank/assets/og-image.png"
+        "https://dday55.github.io/StravaRank/assets/og-image.jpg"
+      ],
+      "keywords": [
+        "Strava 会员价格",
+        "全球订阅价格",
+        "家庭计划拼车",
+        "学生优惠",
+        "汇率换算"
       ],
       "mainEntity": {
         "@id": "https://dday55.github.io/StravaRank/#price-dataset"
@@ -99,10 +117,10 @@
     {
       "@type": "ImageObject",
       "@id": "https://dday55.github.io/StravaRank/#primaryimage",
-      "url": "https://dday55.github.io/StravaRank/assets/og-image.png",
-      "contentUrl": "https://dday55.github.io/StravaRank/assets/og-image.png",
-      "thumbnailUrl": "https://dday55.github.io/StravaRank/assets/og-image.png",
-      "encodingFormat": "image/png",
+      "url": "https://dday55.github.io/StravaRank/assets/og-image.jpg",
+      "contentUrl": "https://dday55.github.io/StravaRank/assets/og-image.jpg",
+      "thumbnailUrl": "https://dday55.github.io/StravaRank/assets/og-image.jpg",
+      "encodingFormat": "image/jpeg",
       "width": 1200,
       "height": 630,
       "caption": "Strava 会员全球各国价格实时对比看板"
@@ -118,9 +136,17 @@
       ],
       "operatingSystem": "Any",
       "browserRequirements": "需要支持 JavaScript",
+      "softwareVersion": "2026-12-14",
       "isAccessibleForFree": true,
       "inLanguage": "zh-CN",
-      "image": "https://dday55.github.io/StravaRank/assets/og-image.png",
+      "image": "https://dday55.github.io/StravaRank/assets/og-image.jpg",
+      "featureList": [
+        "全球会员价格对比",
+        "实时汇率换算",
+        "家庭组拼车计算",
+        "学生优惠查询",
+        "跨区订阅门槛"
+      ],
       "description": "实时追踪全球 27 个国家与地区 Strava 官方订阅定价、汇率换算与跨区实操索引。当前样本折合约 $15.61-$103.20 美元/年。"
     },
     {
@@ -128,7 +154,12 @@
       "@id": "https://dday55.github.io/StravaRank/#organization",
       "name": "StravaRank",
       "url": "https://dday55.github.io/StravaRank/",
-      "logo": "https://dday55.github.io/StravaRank/assets/icons/apple-touch-icon.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://dday55.github.io/StravaRank/assets/icons/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
       "sameAs": [
         "https://github.com/dday55/StravaRank"
       ]
@@ -200,6 +231,7 @@
     {
       "@type": "Dataset",
       "@id": "https://dday55.github.io/StravaRank/#price-dataset",
+      "identifier": "StravaRank-Global-Pricing-Dataset",
       "name": "Strava 会员全球价格与汇率数据集",
       "description": "覆盖全球 27 个国家与地区的 Strava 会员个人年付、个人月付、4 人家庭组、学生优惠价格，以及每日更新的美元汇率、人民币折算价格和跨区订阅门槛数据。数据以结构化 JSON 形式提供，可用于价格比较、趋势分析与公开研究。",
       "url": "https://dday55.github.io/StravaRank/",
@@ -237,85 +269,10 @@
 <!-- SEO_STRUCTURED_DATA_END -->
 
   <!-- Typography & Tailwind -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-          colors: {
-            strava: {
-              DEFAULT: '#FC5200',
-              hover: '#E04800',
-              light: '#FF6D26',
-              soft: '#FFF1EB',
-              border: '#FED7C3',
-            },
-            slate: {
-              subtle: '#F8FAFC',
-              line: '#E2E8F0',
-              lineDark: '#CBD5E1',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html, body {
-      background-color: #F8FAFC !important;
-      color: #0F172A;
-      font-feature-settings: "tnum";
-    }
-    .hero-glow {
-      background-image: 
-        radial-gradient(at 20% 0%, rgba(252, 82, 0, 0.08) 0px, transparent 50%),
-        radial-gradient(at 80% 0%, rgba(14, 165, 233, 0.06) 0px, transparent 50%),
-        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-    }
-    .neo-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
-    }
-    .badge-diff-neg {
-      background: #ECFDF5;
-      color: #047857;
-      border: 1px solid #A7F3D0;
-    }
-    .badge-diff-pos {
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-    }
-    .badge-diff-zero {
-      background: #F1F5F9;
-      color: #475569;
-      border: 1px solid #E2E8F0;
-    }
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F8FAFC;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #FC5200;
-    }
-  </style>
+  <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/tailwind.css">
 </head>
 <body class="min-h-screen hero-glow overflow-x-hidden selection:bg-strava selection:text-white">
 
@@ -454,7 +411,7 @@
             </div>
 
             <div>
-              <label class="block text-slate-500 font-medium mb-1.5">选择目标国家/地区:</label>
+              <label for="quickCountrySelect" class="block text-slate-500 font-medium mb-1.5">选择目标国家/地区:</label>
               <select id="quickCountrySelect" onchange="runQuickCalc()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-strava cursor-pointer">
                 <option value="TR">🇹🇷 土耳其 (₺799.99 / 年 · 个人实操首选)</option>
                 <option value="JP">🇯🇵 日本 (¥7,800 / 年 · 最稳零风控)</option>
@@ -520,7 +477,10 @@
     <a class="text-strava hover:underline" href="#faq">阅读跨区订阅 FAQ</a>
   </p>
   <figure class="mt-5 max-w-4xl overflow-hidden rounded-xl border border-slate-200 bg-white">
-    <img src="./assets/og-image.png" alt="Strava 会员全球 27 个国家与地区个人年付、家庭组和学生优惠价格对比图" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto">
+    <picture>
+      <source type="image/webp" srcset="./assets/og-image-400.webp 400w, ./assets/og-image-800.webp 800w, ./assets/og-image-1200.webp 1200w" sizes="(max-width: 1024px) calc(100vw - 32px), 896px">
+      <img src="./assets/og-image.jpg" alt="Strava 会员全球 27 个国家与地区个人年付、家庭组和学生优惠价格对比图" width="1200" height="630" loading="lazy" decoding="async" class="w-full h-auto">
+    </picture>
     <figcaption class="px-4 py-2 text-[11px] text-slate-500">StravaRank 全球会员价格对比图 · 数据每日更新</figcaption>
   </figure>
 </section>
@@ -563,8 +523,8 @@
           
           <!-- Difficulty Dropdown -->
           <div class="flex items-center bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
-            <span class="text-slate-500 mr-1.5 font-medium">门槛:</span>
-            <select id="diffFilter" onchange="renderTable()" class="bg-transparent text-slate-900 font-medium focus:outline-none cursor-pointer">
+            <span class="text-slate-600 mr-1.5 font-medium">门槛:</span>
+            <select id="diffFilter" aria-label="按入门门槛筛选" onchange="renderTable()" class="bg-transparent text-slate-900 font-medium focus:outline-none cursor-pointer">
               <option value="all" class="bg-white">全部门槛</option>
               <option value="easy" class="bg-white">🟢 容易 (推荐国人)</option>
               <option value="medium" class="bg-white">🟡 中等 (可礼品卡)</option>
@@ -574,10 +534,12 @@
 
           <!-- Instant Search -->
           <div class="relative w-full sm:w-56">
+            <label for="searchInput" class="sr-only">搜索 Strava 国家、地区或货币代码</label>
             <input 
               type="text" 
               id="searchInput" 
-              oninput="renderTable()" 
+              oninput="handleSearchInput()"
+              aria-label="搜索 Strava 国家、地区或货币代码"
               placeholder="搜索国家、货币或代码..." 
               class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-1.5 pl-9 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-strava focus:bg-white transition"
             >
@@ -586,10 +548,10 @@
 
           <!-- View Toggle: Table vs Cards -->
           <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
-            <button onclick="setViewMode('table')" id="viewBtnTable" class="px-2.5 py-1 rounded-lg text-slate-900 bg-white font-medium shadow-sm border border-slate-200 transition" title="表格视图">
+            <button onclick="setViewMode('table')" id="viewBtnTable" class="px-2.5 py-1 rounded-lg text-slate-900 bg-white font-medium shadow-sm border border-slate-200 transition" title="表格视图" aria-label="切换到表格视图">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
             </button>
-            <button onclick="setViewMode('grid')" id="viewBtnGrid" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition" title="网格卡片视图">
+            <button onclick="setViewMode('grid')" id="viewBtnGrid" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 transition" title="网格卡片视图" aria-label="切换到网格卡片视图">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
             </button>
           </div>
@@ -1904,7 +1866,7 @@
 
         <div class="space-y-4 pt-1">
           <div>
-            <label class="text-xs text-slate-500 block mb-1.5 font-medium">选择目标车队开通地区:</label>
+            <label for="calcRegion" class="text-xs text-slate-500 block mb-1.5 font-medium">选择目标车队开通地区:</label>
             <select id="calcRegion" onchange="runCalculator()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-strava font-semibold cursor-pointer">
               <option value="JP">🇯🇵 日本家庭组 (¥13,000 JPY / 年 · 最稳零风控)</option>
               <option value="MX">🇲🇽 墨西哥家庭组 ($1,399 MXN / 年 · 性价比之王)</option>
@@ -1918,7 +1880,7 @@
 
           <div>
             <div class="flex justify-between text-xs mb-1.5">
-              <span class="text-slate-500 font-medium">车队队员人数:</span>
+              <label for="calcPeopleRange" class="text-slate-500 font-medium">车队队员人数:</label>
               <span id="calcPeopleLabel" class="text-slate-900 font-bold font-mono">4 人满载车队</span>
             </div>
             <input type="range" id="calcPeopleRange" min="2" max="4" value="4" oninput="runCalculator()" class="w-full accent-strava cursor-pointer h-1.5 bg-slate-200 rounded-lg">
@@ -2043,7 +2005,7 @@
             <p class="text-xs text-slate-500 font-mono" id="drawerCurrencyTag">计费货币: JPY (¥)</p>
           </div>
         </div>
-        <button onclick="closeDrawer()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition">
+        <button onclick="closeDrawer()" aria-label="关闭国家详情" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -2128,7 +2090,7 @@
         <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"></path><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"></path></svg>
         复制该区数据与攻略
       </button>
-      <a href="https://www.strava.com/subscribe" target="_blank" rel="noopener" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs transition border border-slate-200 flex items-center justify-center">
+      <a href="https://www.strava.com/subscribe" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs transition border border-slate-200 flex items-center justify-center">
         官网 ↗
       </a>
     </div>
@@ -2603,6 +2565,19 @@
       }).join('');
     }
 
+    function handleSearchInput() {
+      const input = document.getElementById('searchInput');
+      renderTable();
+      const url = new URL(window.location.href);
+      const query = input.value.trim();
+      if (query) {
+        url.searchParams.set('q', query);
+      } else {
+        url.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', url);
+    }
+
     // Drawer Logic
     function openDrawer(countryId) {
       const item = APP_STATE.countries.find(d => d.id === countryId);
@@ -2669,7 +2644,10 @@
         }
       }, 200);
       if (window.location.search) {
-        window.history.replaceState({}, '', window.location.pathname);
+        const url = new URL(window.location.href);
+        url.searchParams.delete('country');
+        url.searchParams.delete('drawer');
+        window.history.replaceState({}, '', url);
       }
     }
 
@@ -2720,6 +2698,11 @@
     window.addEventListener('DOMContentLoaded', async () => {
       await initData();
       const urlParams = new URLSearchParams(window.location.search);
+      const initialQuery = urlParams.get('q');
+      if (initialQuery) {
+        document.getElementById('searchInput').value = initialQuery;
+        renderTable();
+      }
       const targetCountry = urlParams.get('country') || urlParams.get('drawer');
       if (targetCountry) {
         setTimeout(() => openDrawer(targetCountry), 150);
